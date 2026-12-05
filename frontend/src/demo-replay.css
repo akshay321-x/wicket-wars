@@ -1,0 +1,84 @@
+/* Compact, single-viewport demo arena. Keeps the existing WICKET WARS palette. */
+.demo-compact-page { padding-top: 16px; padding-bottom: 24px; }
+.demo-heading-compact { align-items:center; margin-bottom:12px; }
+.demo-heading-compact h1 { margin:2px 0 3px; font-size:clamp(27px,3vw,36px); }
+.demo-heading-compact .muted-text { margin:0; font-size:12px; }
+.demo-match-compact { padding:13px 18px; margin-bottom:12px; min-height:76px; align-items:center; }
+.demo-team-identity { display:flex; align-items:center; gap:13px; min-width:0; }
+.demo-team-identity h2 { margin:3px 0; font-size:clamp(19px,2vw,25px); }
+.demo-team-identity .eyebrow { font-size:9px; }
+.demo-team-identity .muted-text { margin:0; font-size:11px; }
+.demo-team-crest { width:42px; height:42px; flex:0 0 42px; border-radius:50%; display:grid; place-items:center; font-weight:1000; font-size:12px; color:var(--accent,#9bdc35); background:rgba(155,220,53,.12); border:1px solid rgba(155,220,53,.35); }
+.demo-points-card { min-width:120px; padding:9px 13px; }
+.demo-points-card strong { font-size:25px; }
+.demo-live-layout { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(290px,.85fr); gap:13px; align-items:start; }
+.demo-main-stack,.demo-side-stack { display:grid; gap:13px; min-width:0; }
+.demo-scoreboard-compact { padding:13px 15px; margin:0; }
+.demo-scoreboard-compact .panel-heading { margin-bottom:9px; }
+.demo-scoreboard-list { gap:8px; }
+.demo-scoreboard-list .scoreboard-row { padding:9px 11px; min-height:47px; }
+.demo-scoreboard-list .scoreboard-row strong { font-size:13px; }
+.demo-scoreboard-list .scoreboard-row span { font-size:10px; }
+.demo-last-ball-compact { margin-top:8px; padding:7px 11px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.demo-last-ball-compact strong { font-size:14px; }
+.demo-last-ball-compact p { font-size:10px; }
+.demo-game-stage-compact { max-width:none; margin:0; padding:20px clamp(14px,2vw,26px); }
+.demo-game-stage-compact .demo-over-label { margin:10px 0 4px; }
+.demo-game-stage-compact .demo-question { margin-bottom:11px; font-size:clamp(22px,2.4vw,30px); }
+.demo-player-strip-compact { margin:0 auto 12px; max-width:530px; padding:9px 12px; gap:12px; }
+.demo-player-card { display:grid; grid-template-columns:38px 1fr; grid-template-rows:auto auto; column-gap:9px; align-items:center; text-align:left; }
+.demo-player-card .demo-player-avatar { grid-row:1 / 3; width:38px; height:38px; border-radius:50%; display:grid; place-items:center; font-size:12px; font-weight:900; color:var(--accent,#9bdc35); background:rgba(155,220,53,.12); border:1px solid rgba(155,220,53,.3); }
+.demo-player-card span { font-size:8px; letter-spacing:.08em; color:var(--muted,#9aa7b8); font-weight:900; }
+.demo-player-card strong { font-size:11px; }
+.demo-game-stage-compact .demo-pick-label { margin:8px 0; }
+.demo-game-stage-compact .demo-choice-grid { gap:7px; }
+.demo-game-stage-compact .demo-choice-card { min-height:75px; padding:8px 5px; gap:5px; }
+.demo-game-stage-compact .demo-choice-emoji { font-size:21px; }
+.demo-game-stage-compact .demo-choice-card strong { font-size:11px; }
+.demo-game-stage-compact .demo-lock-button { min-height:43px; margin:12px auto 4px; }
+.demo-game-stage-compact .fine-print { margin:5px 0 0; }
+.demo-ai-compact { padding:15px; margin:0; }
+.demo-ai-compact .panel-heading { margin-bottom:10px; }
+.demo-ai-compact .intelligence-block { padding:10px 0; }
+.demo-ai-compact .intelligence-block h3 { font-size:15px; margin:6px 0; }
+.demo-ai-compact .intelligence-block p { font-size:12px; line-height:1.5; }
+.demo-ai-compact .insight-bullets { padding-left:17px; font-size:11px; }
+.demo-ai-compact .delivery-clue { border-top:1px solid var(--border,rgba(255,255,255,.12)); margin-top:7px; }
+.demo-ai-refresh { min-height:34px; padding:7px 10px; font-size:11px; }
+.demo-progress-compact { padding:13px 15px; margin:0; }
+.demo-progress-compact .demo-progress-track { margin:10px 0 6px; }
+.demo-progress-compact p { margin:4px 0 9px; font-size:11px; }
+.demo-progress-compact button { min-height:33px; padding:6px 10px; font-size:11px; }
+.demo-suspense-compact { padding:8px 8px 3px; }
+.demo-suspense-compact .demo-suspense-emoji { font-size:38px; }
+.demo-suspense-compact h2 { font-size:clamp(22px,2.5vw,32px); }
+.demo-suspense-compact .demo-countdown-ring { width:90px; height:90px; margin:12px auto; }
+.demo-suspense-compact .demo-countdown-ring strong { font-size:34px; }
+.demo-celebration { padding:5px 8px; }
+.demo-celebration-emoji { font-size:48px; margin:0; }
+.demo-celebration h2 { font-size:clamp(23px,2.5vw,32px); margin:5px 0; }
+.demo-award-points { width:115px; height:78px; margin:10px auto; font-size:32px; }
+.demo-next-button { min-height:42px; margin:10px auto 3px; }
+.demo-feedback { margin-bottom:10px; padding:8px 12px; }
+@media (min-width:1100px) and (min-height:760px) {
+  .demo-compact-page { max-width:1440px; }
+  .demo-live-layout { grid-template-columns:minmax(0,1.7fr) minmax(310px,.8fr); }
+}
+@media (max-width:900px) {
+  .demo-live-layout { grid-template-columns:1fr; }
+  .demo-side-stack { grid-template-columns:1fr 1fr; }
+}
+@media (max-width:620px) {
+  .demo-heading-compact,.demo-match-compact { align-items:flex-start; flex-direction:column; }
+  .demo-match-compact { gap:10px; }
+  .demo-points-card { width:100%; box-sizing:border-box; }
+  .demo-team-identity { gap:8px; }
+  .demo-team-crest { width:34px; height:34px; flex-basis:34px; font-size:10px; }
+  .demo-side-stack { grid-template-columns:1fr; }
+  .demo-scoreboard-list { grid-template-columns:1fr; }
+  .demo-game-stage-compact .demo-choice-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .demo-game-stage-compact .demo-choice-card:last-child { grid-column:1/-1; }
+  .demo-player-strip-compact { gap:6px; padding:9px; }
+  .demo-player-card { grid-template-columns:30px 1fr; column-gap:6px; }
+  .demo-player-card .demo-player-avatar { width:30px; height:30px; font-size:10px; }
+}

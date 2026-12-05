@@ -1,0 +1,32 @@
+# Environment variables
+**/.env
+**/.env.*
+!**/.env.example
+
+# Python
+**/venv/
+**/.venv/
+**/__pycache__/
+**/.pytest_cache/
+*.py[cod]
+
+# Node
+**/node_modules/
+**/dist/
+**/build/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local editor settings
+.vscode/
+
+# Old backup implementation
+pitch-xray/backend/legacy_backup/
+
+# Local API response data
+pitch-xray/backend/fixture_response.json

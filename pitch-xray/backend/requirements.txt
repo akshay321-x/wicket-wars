@@ -1,0 +1,13 @@
+
+fastapi
+uvicorn[standard]
+pydantic
+httpx
+python-dotenv
+google-genai
+pytest
+sqlalchemy
+pymysql
+redis
+pip freeze | findstr PyJWT
+PyJWT==2.15.1
