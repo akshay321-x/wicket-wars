@@ -33,6 +33,7 @@ class Settings:
     MYSQL_DATABASE = os.getenv("MYSQL_DATABASE", "pitch_xray")
     MYSQL_USER = os.getenv("MYSQL_USER", "")
     MYSQL_PASSWORD = os.getenv("MYSQL_PASSWORD", "")
+    MYSQL_SSL_CA = os.getenv("MYSQL_SSL_CA", "")
 
     # Redis / Memurai
     REDIS_HOST = os.getenv("REDIS_HOST", "127.0.0.1")

@@ -1,4 +1,6 @@
 
+from pathlib import Path
+
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import URL
 from sqlalchemy.orm import declarative_base, sessionmaker
@@ -16,12 +18,32 @@ database_url = URL.create(
     query={"charset": "utf8mb4"},
 )
 
+connect_args = {}
+
+if settings.MYSQL_SSL_CA:
+    ca_path = Path(settings.MYSQL_SSL_CA)
+
+    if not ca_path.is_absolute():
+        ca_path = Path(__file__).resolve().parents[1] / ca_path
+
+    if not ca_path.is_file():
+        raise FileNotFoundError(
+            f"TiDB CA certificate not found: {ca_path}"
+        )
+
+    connect_args = {
+        "ssl_ca": str(ca_path),
+        "ssl_verify_cert": True,
+        "ssl_verify_identity": True,
+    }
+
 engine = create_engine(
     database_url,
+    connect_args=connect_args,
     pool_pre_ping=True,
     pool_recycle=1800,
-    pool_size=10,
-    max_overflow=20,
+    pool_size=5,
+    max_overflow=5,
 )
 
 SessionLocal = sessionmaker(
