@@ -1343,7 +1343,6 @@ function SimplePage({ title, user, points = 0 }) {
         </div>
       )}
 
-      {title === "Live Matches" && <section className="panel feature-side-card"><div className="heading-with-icon"><Activity className="accent-icon"/><h3>Live match centre</h3></div><h2>Match data updates automatically</h2><p className="muted-text">When Sportmonks confirms a live fixture, it appears in the Home match centre with its own scoreboard, prediction arena and AI match intelligence.</p><span className="demo-data-note">LIVE DATA · SPORTMONKS</span></section>}
     </main>
   );
 }
