@@ -952,15 +952,41 @@ def get_user_prediction_history(user_id: int):
 # --------------------------------------------------
 
 
+
 @app.post("/api/demo/start")
 async def start_demo_replay(
     session_id: str = Query(..., min_length=1, max_length=100),
 ):
+    fixture_data = None
+
+    # Visual metadata is optional.
+    # The replay itself always loads from TiDB.
+    try:
+        response = await sportmonks_client.get_fixture_details(72065)
+        fixture_data = extract_data(response)
+
+        if isinstance(fixture_data, list):
+            fixture_data = fixture_data[0] if fixture_data else None
+
+        if not isinstance(fixture_data, dict):
+            fixture_data = None
+            logger.warning(
+                "Demo fixture metadata unavailable; "
+                "continuing with database replay."
+            )
+
+    except Exception:
+        logger.exception(
+            "Could not fetch demo visual metadata. "
+            "Continuing with TiDB replay."
+        )
+        fixture_data = None
+
     try:
         return demo_replay_service.start(
             session_id=session_id,
             fixture_id=72065,
-            fixture_data=None,
+            fixture_data=fixture_data,
         )
 
     except ValueError as exc:
@@ -968,20 +994,10 @@ async def start_demo_replay(
 
     except Exception:
         logger.exception("Failed to start demo replay")
-
         raise HTTPException(
             status_code=500,
             detail="Unable to start demo replay",
         )
-
-@app.get("/api/demo/state")
-def get_demo_replay_state(
-    session_id: str = Query(..., min_length=1, max_length=100),
-):
-    try:
-        return demo_replay_service.get_state(session_id)
-    except ValueError as exc:
-        raise HTTPException(status_code=404, detail=str(exc))
 
 
 @app.post("/api/demo/next")
