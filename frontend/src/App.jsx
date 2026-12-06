@@ -1113,6 +1113,101 @@ function DemoReplay({ user, onLoginRequest }) {
   );
 }
 
+
+function LiveMatchesPage({ onEnter, onDemoClick }) {
+  const [matches, setMatches] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  const loadMatches = useCallback(async () => {
+    try {
+      setLoading(true);
+      setError("");
+      const response = await fetch(`${API_BASE}/api/matches?days=30`);
+      if (!response.ok) throw new Error("Unable to load matches from server.");
+      const data = await response.json();
+      setMatches((data.matches || []).map(formatFixture));
+    } catch (err) {
+      setError(err.message || "Something went wrong while loading matches.");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => { loadMatches(); }, [loadMatches]);
+
+  const liveMatches = matches.filter((match) => match.category === "live");
+  const upcomingMatches = matches.filter((match) => match.category === "upcoming");
+
+  return (
+    <main className="page-container feature-page">
+      <div className="feature-page-heading">
+        <p className="eyebrow">WICKET WARS · MATCH CENTRE</p>
+        <h1>Live Matches</h1>
+        <p className="muted-text">Follow matches happening now and explore verified upcoming fixtures.</p>
+      </div>
+
+      {error && (
+        <div className="empty-live story-match-error" role="alert">
+          <Activity size={22} />
+          <div>
+            <h3>Couldn't load match data</h3>
+            <p>{error}</p>
+            <button className="secondary-button" onClick={loadMatches}>
+              <RefreshCw size={14} /> Retry
+            </button>
+          </div>
+        </div>
+      )}
+
+      <section className="section-block live-page-section">
+        <div className="section-heading">
+          <div><p className="eyebrow">HAPPENING NOW</p><h2>Live Match Arenas</h2></div>
+          <span className="section-count">{loading ? "LOADING" : `${liveMatches.length} LIVE`}</span>
+        </div>
+        {loading ? (
+          <div className="empty-live">Loading live matches...</div>
+        ) : liveMatches.length === 0 ? (
+          <div className="empty-live">
+            <div className="empty-icon"><Activity size={24} /></div>
+            <div>
+              <h3>No confirmed live matches right now</h3>
+              <p>There are no matches in progress at the moment. Check the upcoming fixtures below or try the historical demo.</p>
+              <button className="secondary-button" onClick={onDemoClick}>Play demo match <ArrowRight size={15} /></button>
+            </div>
+          </div>
+        ) : (
+          <div className="matches-grid">
+            {liveMatches.map((match) => <MatchCard key={match.id} match={match} onEnter={onEnter} />)}
+          </div>
+        )}
+      </section>
+
+      <section className="section-block live-page-section">
+        <div className="section-heading">
+          <div><p className="eyebrow">COMING UP</p><h2>Upcoming Matches</h2></div>
+          <span className="section-count">{loading ? "LOADING" : `${upcomingMatches.length} FIXTURES`}</span>
+        </div>
+        {loading ? (
+          <div className="empty-live">Loading upcoming fixtures...</div>
+        ) : upcomingMatches.length === 0 ? (
+          <div className="empty-live">No upcoming fixtures found in the current schedule.</div>
+        ) : (
+          <div className="matches-grid">
+            {upcomingMatches.map((match) => <MatchCard key={match.id} match={match} onEnter={onEnter} />)}
+          </div>
+        )}
+      </section>
+
+      <section className="panel feature-side-card live-page-info">
+        <div className="heading-with-icon"><Activity className="accent-icon" /><h3>Live match centre</h3></div>
+        <p className="muted-text">Match schedules and live status are supplied by Sportmonks. Select any fixture to open its match arena.</p>
+        <span className="demo-data-note">LIVE DATA · SPORTMONKS</span>
+      </section>
+    </main>
+  );
+}
+
 function SimplePage({ title, user, points = 0 }) {
   const [selectedTeam, setSelectedTeam] = useState("Perth Scorchers");
   const [challengeLocked, setChallengeLocked] = useState(false);
@@ -1334,6 +1429,11 @@ export default function App() {
         />
       ) : active === "Home" ? (
         <HomeDashboard onEnter={enterMatch} onDemoClick={() => goToSection("Demo Match")} />
+      ) : active === "Live Matches" ? (
+        <LiveMatchesPage
+          onEnter={enterMatch}
+          onDemoClick={() => goToSection("Demo Match")}
+        />
       ) : active === "Demo Match" ? (
         <DemoReplay user={user} onLoginRequest={() => setAccountOpen(true)} />
       ) : (
