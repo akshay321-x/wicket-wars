@@ -951,42 +951,27 @@ def get_user_prediction_history(user_id: int):
 # WICKET WARS DEMO REPLAY API
 # --------------------------------------------------
 
+
 @app.post("/api/demo/start")
 async def start_demo_replay(
     session_id: str = Query(..., min_length=1, max_length=100),
 ):
     try:
-        response = await sportmonks_client.get_fixture_details(72065)
-
-        fixture_data = extract_data(response)
-
-        if isinstance(fixture_data, list):
-            fixture_data = fixture_data[0] if fixture_data else None
-
-        if not isinstance(fixture_data, dict):
-            raise HTTPException(
-                status_code=404,
-                detail="Demo fixture metadata not found",
-            )
-
         return demo_replay_service.start(
             session_id=session_id,
             fixture_id=72065,
-            fixture_data=fixture_data,
+            fixture_data=None,
         )
 
     except ValueError as exc:
         raise HTTPException(status_code=404, detail=str(exc))
 
-    except HTTPException:
-        raise
-
     except Exception:
         logger.exception("Failed to start demo replay")
 
         raise HTTPException(
-            status_code=502,
-            detail="Unable to load demo match metadata",
+            status_code=500,
+            detail="Unable to start demo replay",
         )
 
 @app.get("/api/demo/state")
